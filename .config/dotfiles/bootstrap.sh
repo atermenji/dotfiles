@@ -56,6 +56,12 @@ else
   step "Dotfiles already present in $DOTFILES, skipping clone"
 fi
 
+# Ignore everything in $HOME so `config add .` only stages tracked files; new ones need `config add -f <path>`.
+# info/exclude is local to this repo (unlike ~/.gitignore, the global excludesfile) and isn't committed.
+exclude="$DOTFILES/info/exclude"
+mkdir -p "$(dirname "$exclude")"
+grep -qxF '*' "$exclude" 2>/dev/null || echo '*' >> "$exclude"
+
 # --- 3. Homebrew packages
 step "Installing Homebrew packages (~/.config/homebrew/Brewfile)"
 brew bundle --file="$HOME/.config/homebrew/Brewfile" \

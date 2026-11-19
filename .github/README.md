@@ -10,6 +10,8 @@ git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME   # what `config` expands to
 ```
 
 Untracked files are hidden (`status.showUntrackedFiles no`), so `config status` only shows files you've added.
+Everything in `$HOME` is also ignored (`*` in `~/.dotfiles/info/exclude`, set up by the bootstrap script), so
+`config add .` only stages changes to tracked files and never sweeps in the rest of your home folder.
 
 ## What's tracked
 
@@ -46,11 +48,11 @@ config remote set-url origin git@github.com:atermenji/dotfiles.git
 ## Day to day
 
 ```fish
-config status                 # what changed in tracked files
-dotpush "tweak tmux keys"     # refresh Brewfile, commit all tracked changes, push
-config add ~/.config/foo/bar  # start tracking a new file (then dotpush)
-config rm --cached <file>     # stop tracking a file (keeps it on disk)
-config pull                   # bring another machine up to date
+config status                    # what changed in tracked files
+dotpush "tweak tmux keys"        # refresh Brewfile, commit all tracked changes, push
+config add -f ~/.config/foo/bar  # start tracking a new file (-f: everything is ignored; then dotpush)
+config rm --cached <file>        # stop tracking a file (keeps it on disk)
+config pull                      # bring another machine up to date
 ```
 
 `dotpush` refuses to commit if the staged diff looks like it contains a secret, since this repo is public.
