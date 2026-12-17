@@ -11,6 +11,8 @@ brew "bash"
 brew "calc"
 # GNU File, Shell, and Text utilities
 brew "coreutils"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
 # User-friendly command-line shell for UNIX-like operating systems
 brew "fish"
 # GNU awk utility
