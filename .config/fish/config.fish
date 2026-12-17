@@ -34,10 +34,15 @@ else
 end
 
 # Do not use fish_add_path (added in Fish 3.2) because it
-# potentially changes the order of items in PATH
-if not contains $_asdf_shims $PATH
-    set -gx --prepend PATH $_asdf_shims
+# potentially changes the order of items in PATH.
+# Always move the shims to the front: an inherited PATH (parent shell, tmux,
+# terminal launched from a shell) may already contain them *after* /usr/bin,
+# because fish puts /etc/paths entries first on macOS. A plain "if not contains"
+# guard would then leave system ruby (/usr/bin/ruby, 2.6) ahead of asdf.
+while set -l _idx (contains -i -- $_asdf_shims $PATH)
+    set -e PATH[$_idx]
 end
+set -gx --prepend PATH $_asdf_shims
 set --erase _asdf_shims
 export PATH="$HOME/.local/bin:$PATH"
 

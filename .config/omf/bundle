@@ -1,4 +1,3 @@
-package bundler
 package https://github.com/jhillyerd/plugin-git
 theme agnoster
 theme batman
